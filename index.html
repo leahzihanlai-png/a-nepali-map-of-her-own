@@ -2381,7 +2381,10 @@ const sites = [
    ------------------------------------------------------------ */
 const map = L.map('map', {
   zoomControl: false,
-  scrollWheelZoom: false
+  scrollWheelZoom: false,
+  keyboard: false   /* Leaflet's keyboard handler re-scrolls the page to a wrong
+                       position on marker mousedown (its focus/scrollTo restore
+                       clashes with scroll-behavior:smooth). Not needed here. */
 });
 
 /* OpenStreetMap standard tiles — free, no API key, deep zoom in HK.
