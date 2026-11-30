@@ -86,7 +86,7 @@ main{position:relative;z-index:1;}
 .title-rail--right{justify-content:flex-end;padding-right:clamp(16px,5vw,88px);}
 .title-rail h2{
   position:sticky;top:19vh;margin:0;font-weight:700;
-  color:var(--ink-strong);text-shadow:0 0 18px rgba(255,255,251,.7);
+  color:var(--ink-blue);text-shadow:0 0 18px rgba(255,255,251,.7);
 }
 .vtitle{
   writing-mode:vertical-rl;text-orientation:upright;
@@ -118,7 +118,7 @@ main{position:relative;z-index:1;}
 .page-title h1{
   margin:0; font-family:var(--font-main); font-weight:700;
   font-size:clamp(32px,4.2vw,62px); letter-spacing:.16em;
-  color:var(--ink-strong);
+  color:var(--ink-blue);
 }
 .pt-rule{
   width:56px; height:1px; background:var(--ink-blue);
@@ -1141,6 +1141,7 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
 /* veiled: map view fades out and stops catching clicks; layout is
    preserved (visibility, not display) so Leaflet stays healthy */
 #mapView{
+  position:relative;
   transition:opacity .55s ease;
 }
 #mapView.veiled{
@@ -1382,12 +1383,12 @@ body{ line-height:1.9; letter-spacing:.02em; }
 
 /* ---- masthead: quiet vertical rhythm, no tilt ---- */
 .kicker{ transform:none; letter-spacing:.17em; color:rgba(51,51,51,.42); }
-.title{ transform:none; color:var(--ink-strong); text-shadow:none; }
+.title{ transform:none; color:var(--ink-blue); text-shadow:none; }
 .title-underline{
   height:1px; margin:14px 0 0 2px; transform:none;
   background:none; border-bottom:1px solid rgba(51,51,51,.25);
 }
-.subtitle{ transform:none; color:var(--ink-dark); }
+.subtitle{ transform:none; color:var(--ink-blue); }
 .subtitle em{ color:rgba(51,51,51,.5); }
 
 /* all washi-tape decorations retire in the new system */
@@ -1492,8 +1493,8 @@ body{ line-height:1.9; letter-spacing:.02em; }
   box-shadow:none;
 }
 .desk-head .kicker{ letter-spacing:.17em; }
-.desk-title{ color:var(--ink-strong); text-shadow:none; }
-.desk-sub{ color:var(--ink-dark); }
+.desk-title{ color:var(--ink-blue); text-shadow:none; }
+.desk-sub{ color:var(--ink-blue); }
 .desk-sub em{ color:rgba(51,51,51,.5); }
 .desk-tab{
   background:#fefdf8; border:1px solid rgba(51,51,51,.1);
@@ -1618,6 +1619,26 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
   .filter-row{ gap:8px; }
   #mapToggle{ font-size:.54rem; padding:4px 7px; }
 }
+/* watercolor flowers borrowed from the intro chapters — desk & map views */
+.desk-deco{
+  position:absolute; z-index:0; pointer-events:none;
+  transform:translate3d(0,var(--py,0px),0);
+}
+.desk-deco img{
+  width:100%; height:auto;
+  transform:rotate(var(--rot,0deg));
+  opacity:var(--o,.3);
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,transparent 95%);
+  mask-image:radial-gradient(ellipse at center,#000 48%,transparent 95%);
+}
+.dd-a{top:2vh;left:-7vw;width:min(20vw,270px);--rot:-14deg;--o:.3;}
+.dd-b{bottom:-4vh;right:-6vw;width:min(28vw,390px);--rot:16deg;--o:.26;}
+.mv-a{top:-2vh;right:-5vw;width:min(32vw,450px);--rot:12deg;--o:.5;}
+.mv-b{bottom:-6vh;right:-6vw;width:min(30vw,420px);--rot:22deg;--o:.24;}
+/* bottom layer: bigger, more colorful clusters (green leaves / orange bloom) */
+.dd-c{bottom:-12vh;left:-10vw;width:min(44vw,600px);--rot:-9deg;--o:.3;z-index:0;}
+.mv-c{bottom:-14vh;left:-9vw;width:min(48vw,660px);--rot:-15deg;--o:.28;z-index:0;}
+.desk .desk-inner, #mapView .masthead, #mapView .scrapbook{ position:relative; z-index:1; }
 .title--en{
   font-family:"Parisienne", var(--font-main);
   font-weight:400;
@@ -1651,7 +1672,7 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
     <div class="body">
       <p class="p">女性的敘事幫助我們了解微觀世界的日常，從宏大歷史敘事之外找到新的視角。看女性如何理解生活以及她們如何與世界交手。</p>
       <p class="p">在水泥叢林與語言隔閡之間，她們用行動改變日常，用無數微小的實踐編織出屬於她們的世界。</p>
-      <p class="p">一盆天台的植物、一塊深水埗買來的布料、一盤為女兒煮的蕨菜、一場逃離現實的電影——這些看似微不足道的日常，是她們在忙碌生活中安放自我、療癒創傷，並重新定義生活的方式。</p>
+      <p class="p">一盆天台的植物、一塊<span class="place-name">深水埗</span>買來的布料、一盤為女兒煮的蕨菜、一場逃離現實的電影——這些看似微不足道的日常，是她們在忙碌生活中安放自我、療癒創傷，並重新定義生活的方式。</p>
     </div>
   </section>
 
@@ -1678,7 +1699,7 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
 <div class="deco d3e" style="" data-speed="0.06"><img data-art="image7" alt="" aria-hidden="true"></div>
     <div class="title-rail title-rail--right"><h2 class="vtitle">小尼泊爾在香港</h2></div>
     <div class="body">
-      <p class="p">自 1948 年啹喀兵隨英軍抵港，尼泊爾社群便在香港扎根。1997 年後，許多退伍軍人與後代選擇留在這座城市，並逐漸在佐敦與油麻地一帶聚居，形成了今日的「小尼泊爾」。這裡的街道承載著他們的日常生計。廟街兩旁林立的尼泊爾商鋪，販售著家鄉的工藝與香料；位於吳松街的寶靈商業中心也成為尼泊爾女性創業、購買傳統服飾與延續社群網絡的重要樞紐。這些空間不僅是地理上的座標，更是族群記憶與生活交織的所在。</p>
+      <p class="p">自 1948 年啹喀兵隨英軍抵港，尼泊爾社群便在香港扎根。1997 年後，許多退伍軍人與後代選擇留在這座城市，並逐漸在<span class="place-name">佐敦</span>與<span class="place-name">油麻地</span>一帶聚居，形成了今日的「<span class="place-name">小尼泊爾</span>」。這裡的街道承載著他們的日常生計。<span class="place-name">廟街</span>兩旁林立的尼泊爾商鋪，販售著家鄉的工藝與香料；位於<span class="place-name">吳松街</span>的<span class="place-name">寶靈商業中心</span>也成為尼泊爾女性創業、購買傳統服飾與延續社群網絡的重要樞紐。這些空間不僅是地理上的座標，更是族群記憶與生活交織的所在。</p>
     </div>
   </section>
 
@@ -1715,6 +1736,9 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
      DESK VIEW — landing page (shown first)
      ============================================================ -->
 <section id="deskView" class="desk" aria-label="Researcher's desk — landing page">
+<div class="desk-deco dd-a" data-speed="0.05"><img data-art="image1" alt="" aria-hidden="true"></div>
+<div class="desk-deco dd-b" data-speed="0.03"><img data-art="image2" alt="" aria-hidden="true"></div>
+<div class="desk-deco dd-c" data-speed="0.02"><img data-art="image4" alt="" aria-hidden="true"></div>
   <div class="desk-inner">
     <header class="desk-head">
       <div class="kicker">Field notebook 2023</div>
@@ -1752,13 +1776,13 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
 
     <div class="desk-board" id="deskBoard" aria-label="Scattered field cards"></div>
 
-    <div class="desk-cta">
-      <button class="explore-btn" id="exploreMap">✂ ─── 打開地圖 · EXPLORE THE MAP ───</button>
-    </div>
   </div>
 </section>
 
 <div id="mapView">
+<div class="desk-deco mv-a" data-speed="0.04"><img data-art="image1" alt="" aria-hidden="true"></div>
+<div class="desk-deco mv-b" data-speed="0.03"><img data-art="image2" alt="" aria-hidden="true"></div>
+<div class="desk-deco mv-c" data-speed="0.02"><img data-art="image5" alt="" aria-hidden="true"></div>
 <button class="back-to-desk" id="backToDesk" aria-label="Return to home">
   ← 回到主頁
   <small>BACK TO HOME</small>
@@ -2948,7 +2972,6 @@ function enterMap(pinId, cardEl){
   }, 640);
 }
 
-document.getElementById('exploreMap').addEventListener('click', () => enterMap(null, null));
 
 /* --- return to the desk ------------------------------------- */
 function returnToDesk(){
