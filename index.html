@@ -2471,7 +2471,11 @@ sites.forEach(site => {
     }
   );
 
-  marker.on('click', () => openJournal(site));
+  marker.on('click', () => {
+    /* zoom into the clicked pin so neighbours spread apart */
+    if (map.getZoom() < 16) map.flyTo(marker.getLatLng(), 16, { duration: .8 });
+    openJournal(site);
+  });
 });
 
 /* ------------------------------------------------------------
