@@ -65,6 +65,7 @@ main{position:relative;z-index:1;}
   display:flex;align-items:flex-start;
 }
 .title-rail--left{padding-left:clamp(16px,5vw,88px);}
+.chapter--1 .title-rail{padding-top:16.5vh;}
 .title-rail--right{justify-content:flex-end;padding-right:clamp(16px,5vw,88px);}
 .title-rail h2{
   position:sticky;top:19vh;margin:0;font-weight:700;
@@ -74,7 +75,7 @@ main{position:relative;z-index:1;}
   writing-mode:vertical-rl;text-orientation:upright;
   font-size:clamp(34px,3.5vw,54px);letter-spacing:.2em;line-height:1.15;
 }
-.htitle{font-size:clamp(34px,3.7vw,56px);letter-spacing:.16em;line-height:1.3;}
+.htitle{font-size:clamp(24px,2.6vw,40px);letter-spacing:.16em;line-height:1.3;}
 
 /* body copy */
 .body{
@@ -91,6 +92,21 @@ main{position:relative;z-index:1;}
 }
 .p.in{opacity:1;transform:none;}
 .p .place-name{ color:var(--ink-blue); }
+
+/* ---- page title ---- */
+.page-title{
+  position:relative; z-index:2; text-align:center;
+  padding:11vh 24px 0;
+}
+.page-title h1{
+  margin:0; font-family:var(--font-main); font-weight:700;
+  font-size:clamp(32px,4.2vw,62px); letter-spacing:.16em;
+  color:var(--ink-strong);
+}
+.pt-rule{
+  width:56px; height:1px; background:var(--ink-blue);
+  margin:2.2vh auto 0; opacity:.65;
+}
 .chapter--1 .body{padding-left:clamp(56px,10vw,150px);}
 .chapter--2 .body{padding-left:clamp(130px,20vw,300px);}
 .chapter--3 .body{padding-right:clamp(70px,11vw,175px);}
@@ -1594,7 +1610,14 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
   <a href="#c1" class="is-active" data-ch="1">她的故事</a>
   <a href="#c2" data-ch="2">她的命名</a>
   <a href="#c3" data-ch="3">小尼泊爾在香港</a>
+  <a href="#deskView" data-ch="4">田野卡片</a>
+  <a href="#mapView" data-ch="5">互動地圖</a>
 </nav>
+
+<header class="page-title">
+  <h1>她們的「小尼泊爾」地圖</h1>
+  <div class="pt-rule" aria-hidden="true"></div>
+</header>
 
 <main>
   <section class="chapter chapter--1" id="c1">
@@ -1602,7 +1625,7 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
 <div class="deco d1b" style="" data-speed="0.045"><img data-art="image2" alt="" aria-hidden="true"></div>
 <div class="deco d1c" style="" data-speed="0.1"><img data-art="image3" alt="" aria-hidden="true"></div>
 <div class="deco d1d" style="" data-speed="0.08"><img data-art="image7" alt="" aria-hidden="true"></div>
-    <div class="title-rail title-rail--left"><h2 class="vtitle">她的故事</h2></div>
+    <div class="title-rail title-rail--left"><h2 class="htitle">她的故事</h2></div>
     <div class="body">
       <p class="p">女性的敘事幫助我們了解微觀世界的日常，從宏大歷史敘事之外找到新的視角。看女性如何理解生活以及她們如何與世界交手。</p>
       <p class="p">在水泥叢林與語言隔閡之間，她們用行動改變日常，用無數微小的實踐編織出屬於她們的世界。</p>
@@ -1675,7 +1698,7 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
       <div class="kicker">Field notebook 2023</div>
       <h1 class="desk-title">A Nepali Map of Her Own</h1>
       <p class="desk-sub">
-        她的小尼泊爾
+        她們的小尼泊爾
         <br><em>pick up a card to enter the map / 點選卡片進入地圖</em>
       </p>
     </header>
@@ -1726,7 +1749,7 @@ body.desk-open .back-to-desk{ opacity:0; pointer-events:none; }
   <h1 class="title">A Nepali Map of Her Own</h1>
   <span class="title-underline" aria-hidden="true"></span>
   <p class="subtitle">
-    她的小尼泊爾
+    她們的小尼泊爾
     <br><em>click a hand-drawn pin to open the field journal →</em>
   </p>
 </header>
@@ -1925,6 +1948,10 @@ var ART = {"image1": "data:image/webp;base64,UklGRppyAwBXRUJQVlA4WAoAAAAQAAAARAM
   var progress = document.getElementById('progress');
   var links = [].slice.call(document.querySelectorAll('.rail a'));
   var sections = [].slice.call(document.querySelectorAll('.chapter'));
+  var navSections = sections.concat([
+    document.getElementById('deskView'),
+    document.getElementById('mapView')
+  ]);
   var reveals = [].slice.call(document.querySelectorAll('.p'));
   var movers = [].slice.call(document.querySelectorAll('[data-speed]'));
   var titlePairs = sections.map(function(s){
@@ -1947,8 +1974,8 @@ var ART = {"image1": "data:image/webp;base64,UklGRppyAwBXRUJQVlA4WAoAAAAQAAAARAM
   /* active chapter (text is only the three original titles) */
   function activeIndex(st, vh){
     var c = st + vh * .5, idx = 0;
-    for (var i = 0; i < sections.length; i++){
-      var r = sections[i].getBoundingClientRect();
+    for (var i = 0; i < navSections.length; i++){
+      var r = navSections[i].getBoundingClientRect();
       if (r.top + st <= c) idx = i;
     }
     return idx;
