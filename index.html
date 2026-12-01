@@ -2977,12 +2977,13 @@ function enterMap(pinId, cardEl){
 
     /* vertical-scroll edition: glide down to the map section, resync Leaflet */
     map.invalidateSize();
-    glideTo(mapView);
+    /* land straight on the map frame — scroll past the masthead title */
+    glideTo(document.querySelector('.map-frame'));
 
     const site = pinId && sites.find(s => s.id === pinId);
     if (site) {
       /* land straight on the chosen pin */
-      map.flyTo(ll(site.coordinates), 15, { duration: .9 });
+      map.flyTo(ll(site.coordinates), 16, { duration: .9 });
       setTimeout(() => openJournal(site), 1050);
     } else {
       /* explore button: fresh overview of every pin */
